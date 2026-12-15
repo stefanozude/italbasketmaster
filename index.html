@@ -67,7 +67,18 @@
 
 <main id="top">
   <section class="hero" aria-label="In primo piano">
-    <a class="main-story" href="#" data-article="atene">
+    <div class="hero-slider" aria-roledescription="carousel" aria-label="Notizie in evidenza">
+    <div class="slides" id="slides">
+    <a class="main-story slide cap-top" href="#" data-article="sveva2026" id="slide-sveva" aria-roledescription="slide" aria-label="1 di 2">
+      <figure><img src="img/sveva-2026.jpg" style="object-position:50% 60%" alt="Giocatori e amici di ItalBasket Master in Piazza del Duomo a Firenze, sotto l'albero di Natale, con il maxi assegno da 2.400 euro per Io Tifo Sveva"></figure>
+      <div class="cap"><div class="wrap">
+        <span class="gold-bar" aria-hidden="true"></span>
+        <span class="eyebrow">Raduno di Natale · Firenze, 12 dicembre 2026</span>
+        <h1>2.400 € <span class="out">per</span> <em>Io Tifo Sveva</em></h1>
+        <p>Il nostro canestro più bello dell'anno: giocatori e amici di ItalBasket Master, insieme in Piazza del Duomo, per la raccolta fondi di Natale. Grazie a tutti, il cuore della squadra batte per Sveva.</p>
+      </div></div>
+    </a>
+    <a class="main-story slide" href="#" data-article="atene" id="slide-atene" aria-roledescription="slide" aria-label="2 di 2">
       <figure><img src="img/hero-atene-hd.jpg" alt="La squadra ItalBasket Master festeggia sul parquet di Atene con le medaglie d'oro, la coppa e il tricolore"></figure>
       <div class="cap"><div class="wrap">
         <span class="gold-bar" aria-hidden="true"></span>
@@ -76,6 +87,11 @@
         <p>Finale vinta contro la Grecia padrona di casa. Una squadra, una missione, la storia: ItalBasket Master sale sul tetto d'Europa.</p>
       </div></div>
     </a>
+    </div>
+    <button class="hs-nav prev" type="button" aria-label="Slide precedente" aria-controls="slides">&#8249;</button>
+    <button class="hs-nav next" type="button" aria-label="Slide successiva" aria-controls="slides">&#8250;</button>
+    <div class="hs-dots" role="group" aria-label="Scegli la slide"><button type="button" aria-label="Slide 1: Io Tifo Sveva" aria-current="true"></button><button type="button" aria-label="Slide 2: Atene 2026"></button></div>
+    </div>
     <div class="side"><div class="wrap">
       <h2>In primo<br>piano</h2>
       <button class="side-item" data-article="livorno">
@@ -412,6 +428,8 @@ const partners=[
 document.getElementById('logos').innerHTML=partners.map(([n,f,u])=>u?`<a class="logo" href="${u}" target="_blank" rel="noopener sponsored" title="${n} – apri il sito"><img src="img/sponsor/${f}.png" alt="${n}"></a>`:`<div class="logo"><img src="img/sponsor/${f}.png" alt="${n}"></div>`).join('')+`<a class="logo you" href="#contatti"><b>Il tuo logo qui</b><span>Diventa partner →</span></a>`;
 
 const articles={
+  sveva2026:{tag:"Raduno di Natale · Io Tifo Sveva",title:"2.400 € per Io Tifo Sveva",date:"Sabato 12 dicembre 2026",img:"img/sveva-2026.jpg",pos:"50% 60%",
+    txt:["Al raduno di Natale di Firenze giocatori e amici di ItalBasket Master hanno raccolto 2.400 euro per Io Tifo Sveva, associazione di promozione sociale.","La foto di gruppo con il maxi assegno è stata scattata in Piazza del Duomo, sotto l'albero di Natale: il modo più bello per chiudere il 2026.","Grazie a tutti quelli che hanno partecipato. Buon Natale e felice anno nuovo! #IoTifoSveva"]},
   atene:{tag:"Atene 2026 · Europei FIMBA",title:"Campioni d'Europa Over 50",date:"Luglio 2026",img:"img/festa-atene.jpg",
     txt:["Al 13° FIMBA European Maxibasketball Championship di Atene, dal 26 giugno al 5 luglio 2026, la nostra nazionale Over 50 ha conquistato la medaglia d'oro.","In finale gli azzurri hanno battuto la Grecia, padrona di casa, chiudendo un torneo giocato da squadra vera. Un risultato che arriva dopo il bronzo mondiale del 2025 in Ticino.","Grazie a tutti i partner che credono in questo progetto e, nel cuore come sempre, #IoTifoSveva."]},
   livorno:{tag:"Raduni",title:"Si riparte da Livorno",date:"Sabato 7 novembre 2026",img:"img/raduno-gemini.jpg",pos:"50% 45%",
@@ -436,6 +454,24 @@ function openArticle(k){
 document.querySelectorAll('[data-article]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openArticle(el.dataset.article)}));
 document.getElementById('aClose').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+(function(){
+  const track=document.getElementById('slides'); if(!track) return;
+  const slides=[...track.children], dots=[...document.querySelectorAll('.hs-dots button')];
+  const idx=()=>Math.round(track.scrollLeft/track.clientWidth);
+  const go=i=>{i=(i+slides.length)%slides.length;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})};
+  const sync=()=>{const k=idx();dots.forEach((d,n)=>d.setAttribute('aria-current',n===k?'true':'false'));slides.forEach((sl,n)=>sl.toggleAttribute('inert',n!==k))};
+  track.addEventListener('scroll',()=>{clearTimeout(track._t);track._t=setTimeout(sync,80)},{passive:true});
+  document.querySelector('.hs-nav.prev').onclick=()=>{stop();go(idx()-1)};
+  document.querySelector('.hs-nav.next').onclick=()=>{stop();go(idx()+1)};
+  dots.forEach((d,n)=>d.onclick=()=>{stop();go(n)});
+  let timer=null; const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stop(){clearInterval(timer);timer=null}
+  if(!reduce){timer=setInterval(()=>go(idx()+1),7000);
+    const box=track.parentElement;['pointerdown','focusin','mouseenter','touchstart'].forEach(ev=>box.addEventListener(ev,stop,{passive:true}));}
+  addEventListener('resize',()=>track.scrollTo({left:idx()*track.clientWidth}));
+  sync();
+})();
 
 const burger=document.getElementById('burger'),menu=document.getElementById('menu');
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
