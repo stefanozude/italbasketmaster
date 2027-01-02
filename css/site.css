@@ -175,6 +175,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .is-video .slide-loop.on{opacity:1}
 /* play button in the gap between the two knitted words, so it covers nobody's face */
 .is-video .vplay{z-index:3;width:clamp(44px,4.9vw,96px);height:auto;aspect-ratio:1;left:51.6%;top:min(18.24%,calc(40% - 12.24vw))}
+.is-video.no-play .vplay{display:none}
 .is-video .vplay svg{width:46%;height:46%;margin-left:6%}
 .is-video .cap .btn{justify-self:start;margin-top:4px}
 .is-video:hover .vplay{transform:translate(-50%,-50%) scale(1.08)}
@@ -520,3 +521,4 @@ a.logo:hover{box-shadow:inset 0 0 0 2px var(--azzurro)}
 .legal .sel{user-select:all}
 .legal-date{margin-top:32px!important;color:var(--muted);font-size:14px!important}
 .f-bottom a{color:var(--white);text-decoration:underline}
+@media (min-width:900px){.vid-feature:has(.vcard.is-big:not(.is-vert)){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}.vid-feature .vcard.is-big:not(.is-vert){width:100%;max-width:none}.vid-feature .vcard.is-big:not(.is-vert) .vthumb{width:100%;max-width:none}}
