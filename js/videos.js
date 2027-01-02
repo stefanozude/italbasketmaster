@@ -14,14 +14,14 @@ window.VIDEOS = [
   },
   {
     id: "auguri2026",
-    title: "Tutti in maglione: gli auguri della squadra",
+    title: "Buon Natale: tutti in maglione",
     tag: "Auguri",
     date: "Natale 2026",
     duration: "0:35",
-    src: "video/auguri-2026.mp4",
-    poster: "img/auguri-2026.jpg",
-    mobile: { src: "video/auguri-2026-m.mp4", poster: "img/auguri-2026-m.jpg", vertical: true },
-    text: "Buon Natale e buon 2027 a chi ci segue, a chi ci sostiene e a chi gioca con noi."
+    src: "video/auguri-2026.mp4?v=2",
+    poster: "img/auguri-2026.jpg?v=2",
+    mobile: { src: "video/auguri-2026-m.mp4?v=2", poster: "img/auguri-2026-m.jpg?v=2", vertical: true },
+    text: "Buon Natale a chi ci segue, a chi ci sostiene e a chi gioca con noi."
   },
   {
     title: "Road to Munich: si riparte da Livorno",
